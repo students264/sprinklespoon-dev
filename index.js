@@ -132,11 +132,9 @@ app.use(session({
     saveUninitialized: false,
     cookie: { httpOnly: true, sameSite: 'lax', secure: process.env.NODE_ENV === 'production', maxAge: 24 * 60 * 60 * 1000 }
 }))
-// Lets the standalone React admin panel read the Sprinkle Spoon API.
-// Set ADMIN_PANEL_ORIGIN to the deployed dashboard URL in production.
 app.use('/api/admin', (req, res, next) => {
     res.setHeader('Access-Control-Allow-Origin', process.env.ADMIN_PANEL_ORIGIN || 'http://localhost:5173');
-    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, DELETE, OPTIONS');
     res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
     res.setHeader('Access-Control-Allow-Credentials', 'true');
     if (req.method === 'OPTIONS') return res.sendStatus(204);
@@ -366,6 +364,7 @@ app.get('/api/admin/products', requireAdmin, async (req, res) => {
         res.json(products.map(product => ({
             id: product._id,
             name: product.text,
+            description: product.description || '',
             image: product.img,
             options: product.options || [],
             unitsSold: salesByProduct.get(product.text) || 0,
@@ -380,19 +379,23 @@ app.get('/api/admin/products', requireAdmin, async (req, res) => {
 app.post('/api/admin/products', requireAdmin, async (req, res) => {
     try {
         const text = String(req.body.text || '').trim();
+        const description = String(req.body.description || '').trim();
         const img = String(req.body.img || '').trim();
         const options = Array.isArray(req.body.options) ? req.body.options.map(option => ({
             weight: String(option?.weight || '').trim(),
             price: Number(option?.price)
         })) : [];
-        if (!text || !img) return res.status(400).json({ error: 'Product name and image URL are required.' });
+        if (!text || !description || !img) {
+            return res.status(400).json({ error: 'Product name, description, and image URL are required.' });
+        }
         if (!options.length || options.some(option => !option.weight || !Number.isFinite(option.price) || option.price < 0)) {
             return res.status(400).json({ error: 'Add at least one valid weight and price.' });
         }
-        const product = await productmodel.create({ text, img, options });
+        const product = await productmodel.create({ text, description, img, options });
         res.status(201).json({
             id: product._id,
             name: product.text,
+            description: product.description,
             image: product.img,
             options: product.options,
             unitsSold: 0,
@@ -401,6 +404,20 @@ app.post('/api/admin/products', requireAdmin, async (req, res) => {
     } catch (error) {
         console.error('Admin product creation API error:', error);
         res.status(500).json({ error: 'Unable to add the product.' });
+    }
+});
+
+app.delete('/api/admin/products/:productId', requireAdmin, async (req, res) => {
+    try {
+        if (!mongoose.Types.ObjectId.isValid(req.params.productId)) {
+            return res.status(400).json({ error: 'Invalid product ID.' });
+        }
+        const product = await productmodel.findByIdAndDelete(req.params.productId);
+        if (!product) return res.status(404).json({ error: 'Product not found.' });
+        return res.json({ success: true });
+    } catch (error) {
+        console.error('Admin product deletion API error:', error);
+        return res.status(500).json({ error: 'Unable to delete product.' });
     }
 });
 
@@ -536,6 +553,50 @@ app.post('/payment/verify', async (req, res) => {
         }
 
         const { customer, items, total } = await getCheckoutData(req);
+        if (!customer || !items.length) {
+            return res.status(400).json({ error: 'Checkout details are no longer available.' });
+        }
+        const savedOrder = await ordermodel.create({
+            guestid: req.cookies.userId,
+            customer: {
+                username: customer.username,
+                email: customer.email,
+                state: customer.state,
+                location: customer.location,
+                address: customer.Address,
+                pin: customer.PIN,
+                phone: customer.phone,
+                pincode: customer.pincode
+            },
+            items: items.map(item => ({
+                text: item.text,
+                weight: item.weight,
+                price: item.price,
+                quantity: item.quantity
+            })),
+            total: total + deliveryCharge,
+            deliveryCharge,
+            paymentMethod: selectedPaymentMethod,
+            paymentId: razorpay_payment_id
+        });
+        let shiprocketSubmitted = false;
+        try {
+            await pushOrderToShiprocket(savedOrder);
+            shiprocketSubmitted = true;
+        } catch (shiprocketError) {
+            await ordermodel.updateOne({ _id: savedOrder._id }, { $set: {
+                'shiprocket.status': 'failed',
+                'shiprocket.error': shiprocketError.message.slice(0, 300)
+            } });
+            console.error('Shiprocket order submission failed:', shiprocketError.message);
+        }
+        await Cardmodel.deleteMany({ userid: req.cookies.userId });
+        return res.json({ success: true, shiprocketSubmitted });
+    } catch (err) {
+        console.error('Payment verification failed:', err);
+        return res.status(500).json({ error: 'Unable to complete the order.' });
+    }
+});
 
 app.get('/my-orders', async (req, res) => {
     try {
@@ -599,50 +660,7 @@ app.post('/my-orders/:orderId/cancel', async (req, res) => {
         return res.status(500).send('Unable to process your cancellation request.');
     }
 });
-        if (!customer || !items.length) {
-            return res.status(400).json({ error: 'Checkout details are no longer available.' });
-        }
-        const savedOrder = await ordermodel.create({
-            guestid: req.cookies.userId,
-            customer: {
-                username: customer.username,
-                email: customer.email,
-                state: customer.state,
-                location: customer.location,
-                address: customer.Address,
-                pin: customer.PIN,
-                phone: customer.phone,
-                pincode: customer.pincode
-            },
-            items: items.map(item => ({
-                text: item.text,
-                weight: item.weight,
-                price: item.price,
-                quantity: item.quantity
-            })),
-            total: total + deliveryCharge,
-            deliveryCharge,
-            paymentMethod: selectedPaymentMethod,
-            paymentId: razorpay_payment_id
-        });
-        let shiprocketSubmitted = false;
-        try {
-            await pushOrderToShiprocket(savedOrder);
-            shiprocketSubmitted = true;
-        } catch (shiprocketError) {
-            await ordermodel.updateOne({ _id: savedOrder._id }, { $set: {
-                'shiprocket.status': 'failed',
-                'shiprocket.error': shiprocketError.message.slice(0, 300)
-            } });
-            console.error('Shiprocket order submission failed:', shiprocketError.message);
-        }
-        await Cardmodel.deleteMany({ userid: req.cookies.userId });
-        return res.json({ success: true, shiprocketSubmitted });
-    } catch (err) {
-        console.error('Payment verification failed:', err);
-        return res.status(500).json({ error: 'Unable to complete the order.' });
-    }
-});
+
 app.post('/user', [
     body('username').isLength({ min: 3 }).trim().escape(),
     body('email').isEmail().normalizeEmail(),

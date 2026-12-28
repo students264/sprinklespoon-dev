@@ -60,6 +60,17 @@ body {
   line-height: 1.4;
 }
 
+.product-description {
+  display: -webkit-box;
+  margin: 0 0 14px;
+  overflow: hidden;
+  color: #79513a;
+  font-size: .88rem;
+  line-height: 1.45;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
 /* Price style */
 .price {
   margin: 0 0 18px;
@@ -241,6 +252,10 @@ body {
       <p class="product-title fw-bold">
         <%= englishName %>
       </p>
+
+      <% if (prod.description) { %>
+        <p class="product-description"><%= prod.description %></p>
+      <% } %>
 
       <!-- PRICE -->
       <p class="price" id="price-<%= index %>">

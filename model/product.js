@@ -9,6 +9,11 @@ const productSchema = new mongoose.Schema({
         type: String,
         required: true,
     },
+    description: {
+        type: String,
+        trim: true,
+        required: true
+    },
     options: [
         {
             weight: {

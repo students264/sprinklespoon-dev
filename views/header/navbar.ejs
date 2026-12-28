@@ -44,9 +44,45 @@
     text-align: center;
 }
 
+.my-orders-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 14px 6px 7px;
+  border: 1px solid rgba(249, 189, 66, .55);
+  border-radius: 999px;
+  background: rgba(255, 248, 232, .08);
+  color: #fff4d6 !important;
+  font-size: .9rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background .2s ease, border-color .2s ease, transform .2s ease;
+}
+
+.my-orders-link:hover {
+  transform: translateY(-1px);
+  border-color: #f9bd42;
+  background: rgba(255, 248, 232, .16);
+  color: #fff !important;
+}
+
+.my-orders-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f9b642, #e86d28);
+  color: #4b2a13;
+  box-shadow: 0 3px 9px rgba(31, 12, 2, .2);
+}
+
+.my-orders-icon svg { width: 18px; height: 18px; }
+
   @media (max-width: 991.98px) {
     .mobile-cart.cart-icon { width: 44px; height: 44px; }
     .mobile-cart.cart-icon img { width: 29px; height: 29px; }
+  .navbar-collapse .my-orders-link { width: fit-content; }
   }
 </style>
 <nav class="navbar navbar-expand-lg pe-4 pb-1" style="background-color:#5c3317;position:sticky;top:0;z-index:1030;">
@@ -98,7 +134,12 @@
 </span>
   </a>
         </li>
-      <li class="nav-item ms-3 d-none d-lg-block"><a class="text-light text-decoration-none" href="/my-orders">My orders</a></li>
+      <li class="nav-item ms-3 d-none d-lg-block">
+        <a class="my-orders-link" href="/my-orders">
+          <span class="my-orders-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.5h12a1.5 1.5 0 0 1 1.5 1.5v14H4.5V6A1.5 1.5 0 0 1 6 4.5Z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>
+          <span>My orders</span>
+        </a>
+      </li>
         <!-- Mobile Icons -->
         <li class="nav-item d-flex d-lg-none justify-content-end">
           <a class="mobile-cart cart-icon" href="/product/cart" aria-label="View cart">
@@ -106,7 +147,12 @@
             <span class="cart-count" style="<%= cartTotal == 0 ? 'display:none' : '' %>"><%= cartTotal %></span>
           </a>
         </li>
-        <li class="nav-item d-lg-none text-end mt-2"><a class="text-light text-decoration-none" href="/my-orders">My orders</a></li>
+        <li class="nav-item d-lg-none mt-2">
+          <a class="my-orders-link" href="/my-orders">
+            <span class="my-orders-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.5h12a1.5 1.5 0 0 1 1.5 1.5v14H4.5V6A1.5 1.5 0 0 1 6 4.5Z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>
+            <span>My orders</span>
+          </a>
+        </li>
 
       </ul>
     </div>

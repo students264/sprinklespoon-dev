@@ -88,6 +88,8 @@ function ResourcePage({ type }) {
   const [error, setError] = useState('')
   const [productModalOpen, setProductModalOpen] = useState(false)
   const [productNotice, setProductNotice] = useState('')
+  const [productActionError, setProductActionError] = useState('')
+  const [deletingProductId, setDeletingProductId] = useState('')
   const [reloadKey, setReloadKey] = useState(0)
   const api = `${import.meta.env.VITE_API_URL || ''}/api/admin/${type}`
   useEffect(() => {
@@ -104,6 +106,26 @@ function ResourcePage({ type }) {
   const label = type[0].toUpperCase() + type.slice(1)
   const cancelledOrders = type === 'orders' ? records.filter(record => /cancel/i.test(`${record.status || ''} ${record.shiprocketStatus || ''}`)).length : 0
   const rtoOrders = type === 'orders' ? records.filter(record => /rto|return/i.test(`${record.status || ''} ${record.shiprocketStatus || ''}`)).length : 0
+  const deleteProduct = async product => {
+    if (!window.confirm(`Delete "${product.name}" from the storefront? Existing orders will be kept.`)) return
+    setProductActionError('')
+    setProductNotice('')
+    setDeletingProductId(product.id)
+    try {
+      const response = await fetch(`${api}/${encodeURIComponent(product.id)}`, {
+        method: 'DELETE',
+        credentials: 'include'
+      })
+      const result = await response.json()
+      if (!response.ok) throw new Error(result.error || 'Unable to delete product.')
+      setRecords(currentRecords => currentRecords.filter(record => record.id !== product.id))
+      setProductNotice('Product deleted. Existing orders are unchanged.')
+    } catch (deleteError) {
+      setProductActionError(deleteError.message)
+    } finally {
+      setDeletingProductId('')
+    }
+  }
   return <div className="resource-page-wrap">
     {type === 'orders' && <div className="order-summary-grid">
       <section className="order-summary-card"><span className="order-summary-number">1</span><div><p>Total number of orders</p><h2>{loading ? '—' : records.length}</h2></div></section>
@@ -119,7 +141,8 @@ function ResourcePage({ type }) {
         </div>
       </div>
       {productNotice && <p className="product-notice" role="status">{productNotice}</p>}
-      {error ? <Empty text={error} /> : <div className="table-wrap"><table>{type === 'customers' ? <CustomersTable records={filtered} /> : type === 'orders' ? <OrdersTable records={filtered} /> : <ProductsTable records={filtered} />}</table></div>}
+      {productActionError && <p className="product-action-error" role="alert">{productActionError}</p>}
+      {error ? <Empty text={error} /> : <div className="table-wrap"><table>{type === 'customers' ? <CustomersTable records={filtered} /> : type === 'orders' ? <OrdersTable records={filtered} /> : <ProductsTable records={filtered} onDelete={deleteProduct} deletingProductId={deletingProductId} />}</table></div>}
     </section>
     {type === 'products' && productModalOpen && <ProductModal onClose={() => setProductModalOpen(false)} onCreated={() => {
       setProductModalOpen(false)
@@ -168,9 +191,10 @@ function CustomerSourcesPage() {
 function CustomersTable({ records }) { return <><thead><tr><th>CUSTOMER</th><th>PHONE</th><th>LOCATION</th><th>JOINED</th></tr></thead><tbody>{records.length ? records.map(customer => <tr key={customer.id}><td><span className="customer-avatar">{initials(customer.name)}</span><b>{customer.name}</b><small className="cell-subtitle">{customer.email}</small></td><td>{customer.phone || '—'}</td><td>{[customer.location, customer.state].filter(Boolean).join(', ') || '—'}</td><td>{dateText(customer.joinedAt)}</td></tr>) : <EmptyRow cols="4" text="No customers found" />}</tbody></> }
 function ShiprocketCustomersTable({ records }) { return <><thead><tr><th>CUSTOMER</th><th>ORDER</th><th>DELIVERY</th><th>STATUS</th></tr></thead><tbody>{records.length ? records.map(order => <tr key={order.id}><td><b>{order.name}</b><small className="cell-subtitle">{order.email || 'No email from Shiprocket'}</small><small className="cell-subtitle">{order.phone || 'No phone from Shiprocket'}</small></td><td>{order.id || order.referenceId || '—'}<small className="cell-subtitle">{dateText(order.date)} · {money(order.amount)}</small></td><td>{[order.address, order.location, order.state, order.pincode].filter(Boolean).join(', ') || '—'}</td><td><span className="payment-pill">{order.status || 'Order created'}</span></td></tr>) : <EmptyRow cols="4" text="No Shiprocket orders found" />}</tbody></> }
 function OrdersTable({ records }) { return <><thead><tr><th>ORDER ID</th><th>CUSTOMER</th><th>DELIVERY ADDRESS</th><th>ITEMS</th><th>PAYMENT</th><th>SHIPROCKET</th><th>STATUS</th><th className="right">TOTAL</th></tr></thead><tbody>{records.length ? records.map(order => <tr key={order.id}><td>{order.id}</td><td><b>{order.customer}</b><small className="cell-subtitle">{order.email}</small><small className="cell-subtitle">{order.phone || 'No phone'}</small></td><td>{[order.address, order.location, order.state, order.pincode].filter(Boolean).join(', ') || '—'}</td><td>{order.items?.map(item => `${item.text} x${item.quantity}`).join(', ') || `${order.itemCount} item${order.itemCount === 1 ? '' : 's'}`}</td><td><span className="payment-pill">{order.paymentMethod.toUpperCase()}</span></td><td><b>{order.shiprocketStatus || 'Not synced'}</b><small className="cell-subtitle">Order {order.shiprocketOrderId || '—'}</small><small className="cell-subtitle">Shipment {order.shiprocketShipmentId || '—'}</small></td><td><span className="payment-pill">{String(order.status || 'placed').replaceAll('_', ' ')}</span><small className="cell-subtitle">{dateText(order.date)}</small></td><td className="right">{money(order.amount)}</td></tr>) : <EmptyRow cols="8" text="No orders found" />}</tbody></> }
-function ProductsTable({ records }) { return <><thead><tr><th>PRODUCT</th><th>VARIANTS</th><th>PRICE RANGE</th><th>UNIT LEFT</th><th>ADDED</th></tr></thead><tbody>{records.length ? records.map(product => { const prices = product.options.map(option => option.price); return <tr key={product.id}><td><span className="product-thumb">{product.image ? <img src={product.image} alt="" /> : 'S'}</span><b>{product.name}</b></td><td>{product.options.map(option => option.weight).join(', ') || '—'}</td><td>{prices.length ? `${money(Math.min(...prices))} – ${money(Math.max(...prices))}` : '—'}</td><td>{product.unitsSold}</td><td>{dateText(product.createdAt)}</td></tr> }) : <EmptyRow cols="5" text="No products found" />}</tbody></> }
+function ProductsTable({ records, onDelete, deletingProductId }) { return <><thead><tr><th>PRODUCT</th><th>VARIANTS</th><th>PRICE RANGE</th><th>UNIT LEFT</th><th>ADDED</th><th>ACTIONS</th></tr></thead><tbody>{records.length ? records.map(product => { const prices = product.options.map(option => option.price); const deleting = deletingProductId === product.id; return <tr key={product.id}><td><span className="product-thumb">{product.image ? <img src={product.image} alt="" /> : 'S'}</span><b>{product.name}</b>{product.description && <small className="cell-subtitle product-description-admin">{product.description}</small>}</td><td>{product.options.map(option => option.weight).join(', ') || '—'}</td><td>{prices.length ? `${money(Math.min(...prices))} – ${money(Math.max(...prices))}` : '—'}</td><td>{product.unitsSold}</td><td>{dateText(product.createdAt)}</td><td><button type="button" className="delete-product-button" onClick={() => onDelete(product)} disabled={deleting}>{deleting ? 'Deleting…' : 'Delete'}</button></td></tr> }) : <EmptyRow cols="6" text="No products found" />}</tbody></> }
 function ProductModal({ onClose, onCreated }) {
   const [text, setText] = useState('')
+  const [description, setDescription] = useState('')
   const [img, setImg] = useState('')
   const [options, setOptions] = useState([{ weight: '', price: '' }])
   const [error, setError] = useState('')
@@ -189,6 +213,7 @@ function ProductModal({ onClose, onCreated }) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           text: text.trim(),
+          description: description.trim(),
           img: img.trim(),
           options: options.map(option => ({ weight: option.weight.trim(), price: Number(option.price) }))
         })
@@ -206,6 +231,7 @@ function ProductModal({ onClose, onCreated }) {
     <form className="product-modal" onSubmit={submit}>
       <div className="product-modal-header"><div><p className="eyebrow">NEW PRODUCT</p><h2>Add product</h2></div><button type="button" className="modal-close" onClick={onClose} aria-label="Close">×</button></div>
       <label className="modal-field"><span>Product name</span><input value={text} onChange={event => setText(event.target.value)} placeholder="Enter product name" required /></label>
+      <label className="modal-field"><span>Description</span><textarea value={description} onChange={event => setDescription(event.target.value)} placeholder="Describe the product" rows="3" required /></label>
       <label className="modal-field"><span>Image URL</span><input value={img} onChange={event => setImg(event.target.value)} placeholder="https://example.com/product.jpg" required /></label>
       <div className="variant-section"><div className="variant-heading"><span>Variants</span><button type="button" onClick={addOption}>+ Add variant</button></div>
         {options.map((option, index) => <div className="variant-row" key={index}>
@@ -248,8 +274,9 @@ function SettingsPage({ darkMode, onToggleTheme }) {
 function FinancePage({ revenue }) {
   const [orders, setOrders] = useState([])
   const [loading, setLoading] = useState(true)
-  const gstRate = 0.18
-  const gstAmount = Number(revenue || 0) * gstRate
+  const gstRate = 0.05
+  const grossRevenue = Number(revenue || 0)
+  const gstAmount = grossRevenue - grossRevenue / (1 + gstRate)
   const courierCost = 0
   const actualIncome = Math.max(0, Number(revenue || 0) - gstAmount - courierCost)
   useEffect(() => {
@@ -263,7 +290,7 @@ function FinancePage({ revenue }) {
   }, [])
   const downloadGstReport = () => {
     const rows = [
-      ['Order ID', 'Customer', 'Date', 'Taxable amount', 'GST 18%', 'Total'],
+      ['Order ID', 'Customer', 'Date', 'Taxable amount', 'GST 5%', 'Total'],
       ...orders.map(order => [
         order.id,
         order.customer,
@@ -291,7 +318,7 @@ function FinancePage({ revenue }) {
       <div className="card-title"><div><h2>Finance overview</h2><p>Revenue deductions summary</p></div></div>
       <div className="finance-breakdown-grid">
         <div><span>Gross revenue</span><strong>{money(revenue)}</strong></div>
-        <div><span>GST (18%)</span><strong>- {money(gstAmount)}</strong></div>
+        <div><span>GST (5%)</span><strong>- {money(gstAmount)}</strong></div>
         <div><span>Courier service</span><strong>- {money(courierCost)}</strong></div>
         <div className="finance-net"><span>Actual income</span><strong>{money(actualIncome)}</strong></div>
       </div>
