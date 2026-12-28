@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Pickle Section</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+/* Section background */
+#icon{
+    background-color: rgb(253, 250, 250);
+    overflow: hidden; 
+    padding: 40px 0;
+}
+#grad{
+    background: linear-gradient(to right, rgb(240, 157, 3), rgb(218, 11, 11));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-family:Arial, Helvetica, sans-serif;
+}
+#txt {
+    background:linear-gradient(to right,blue 10%,red 50%,rgb(249, 122, 122) 90%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-family:Arial, Helvetica, sans-serif;
+}
+.story-image-wrap {
+    height: 100%;
+    min-height: 320px;
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(145deg, #fff4cf, #f9d68c); /* restored warm yellow panel */
+    border-radius: 32px;
+    box-shadow: 0 20px 40px rgba(92,51,23,0.12);
+    border: 1px solid rgba(201, 150, 80, 0.12);
+    max-width: 520px; /* reduced panel width */
+    margin: 0 auto; /* center inside column */
+}
+.story-image {
+    display: block;
+    width: 100%;
+    max-width: 320px; /* reduced image width */
+    height: auto;
+    object-fit: contain;
+    margin: 0 auto;
+    background: transparent;
+    border-radius: 0; /* remove inner rounded panel */
+    box-shadow: none; /* remove inner shadow */
+}
+@media (max-width: 991.98px) {
+    .story-image-wrap { min-height: 320px; margin-bottom: 2rem; }
+    .story-image { min-height: 285px; max-height: 380px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container-fluid" id="icon">
+    <div class="container">
+        <div class="row align-items-center mt-4">
+            <div class="col-lg-7">
+                <div class="story-image-wrap">
+                    <img class="story-image"
+                        src="/story-small.svg"
+                        alt="Story jar image">
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="content-box">
+                     <p class="fw-bold fs-5" id="grad">OUR STORY</p>
+                     <span>
+    <h1 class="fw-bold d-inline fs-2" id="txt" style="font-family:Verdana, Geneva, Tahoma, sans-serif;">
+        Handcrafted
+    </h1>
+    <h1 class="fw-bold d-inline fs-2" style="font-family:Verdana, Geneva, Tahoma, sans-serif;">
+        with
+    </h1>
+</span>
+                    <h1 id="grad" class="display-5 fst-italic" style="font-family:fantasy;">
+                        Generations of Love
+                    </h1>
+                    <p class="mt-4 fs-5" style="color:rgb(86, 13, 13);font-family:'Times New Roman';"> 
+                        Sprinkle Spoon began in a small kitchen with one mission: to bring the authentic, 
+                        lip-smacking taste of homemade Indian pickles to every household. Each jar is prepared in small batches to maintain the freshness and quality you deserve.
+                    </p>
+                    <p class="mt-2 fs-5" style="color:rgb(86, 13, 13);font-family:'Times New Roman';">
+                    We source our vegetables and spices directly from local farmers, 
+                    ensuring the freshest ingredients go into every bite. No shortcuts. No compromises. Just pure, honest flavour.</p>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

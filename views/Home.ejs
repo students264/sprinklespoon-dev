@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sprinkle Spoon | Homemade Indian Pickles Online</title>
+    <meta name="description" content="Made with traditional recipes, bold flavours, and the warmth of homemade goodness — Sprinkle Spoon brings the authentic taste of tradition to your table.">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/responsive.css" rel="stylesheet">
+
+    <style>
+        body {
+            background:linear-gradient(135deg, #fbe8ad 0%, #ffce92 100%);
+        }
+@keyframes bounce {
+    0%   { transform: translateY(0); }
+    50%  { transform: translateY(-20px); }
+    100% { transform: translateY(0); }
+}
+@keyframes orbit-around-image {
+    0%   { top: 8%; left: 50%; transform: translate(-50%, -50%); }
+    25%  { top: 44%; left: 92%; transform: translate(-50%, -50%); }
+    50%  { top: 82%; left: 50%; transform: translate(-50%, -50%); }
+    75%  { top: 44%; left: 8%; transform: translate(-50%, -50%); }
+    100% { top: 8%; left: 50%; transform: translate(-50%, -50%); }
+}
+.hero-hero {
+    min-height: calc(100vh - 90px);
+    padding-bottom: 0;
+}
+.hero-image {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 42px 96px 52px;
+}
+.hero-image #box {
+    width: 100%;
+    max-width: 620px;
+    height: auto;
+    border-radius: 32px;
+}
+#box2 {
+    width: 240px;
+    height: auto;
+}
+.hero-text {
+    padding-top: 38px;
+}
+.hero-text h1 {
+    font-size: clamp(2.4rem, 5vw, 4.4rem);
+    line-height: 0.96;
+    margin-bottom: 0.25rem;
+}
+.hero-text p {
+    font-size: 1.15rem;
+    line-height: 1.75;
+    margin-bottom: 1.2rem;
+}
+.hero-highlights {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 18px;
+}
+.hero-highlight {
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(168, 108, 45, 0.18);
+    border-radius: 20px;
+    padding: 16px 18px;
+    color: #6f310f;
+    font-weight: 600;
+    box-shadow: 0 10px 20px rgba(102, 44, 8, 0.08);
+}
+.hero-callout {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(34, 25, 10, 0.9);
+    color: #fff;
+    border-radius: 50%;
+    width: 125px;
+    height: 125px;
+    padding: 14px;
+    font-size: 0.82rem;
+    text-align: center;
+    box-shadow: 0 14px 30px rgba(0,0,0,0.15);
+    animation: orbit-around-image 12s linear infinite;
+}
+.hero-callout.tip-top { animation-delay: 0s; }
+.hero-callout.tip-center { animation-delay: -4s; }
+.hero-callout.tip-bottom { animation-delay: -8s; }
+.hero-callout::before {
+    display: none;
+}
+@media (max-width: 992px) {
+    .hero-callout { display: none; }
+}
+@media (max-width: 768px) {
+    .hero-hero { min-height: auto; padding-top: 20px; padding-bottom: 20px; }
+    .hero-text h1 { font-size: 2.5rem; }
+    .hero-text p { font-size: 1rem; }
+    .hero-highlights { grid-template-columns: 1fr; }
+    .hero-image { margin-bottom: 1.6rem; padding: 0; }
+    .hero-image #box { max-width: 320px; }
+    #box2 { width: 160px; }
+}
+.gradient-one{
+    background:linear-gradient(to right,rgb(74, 8, 8) 5%,red 50%,rgb(243, 69, 98) 90%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+}
+.gradient-text {
+    background:linear-gradient(to right,blue 10%,red 50%,rgb(248, 118, 140) 90%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+}
+/* Refined hero composition */
+#fluid { overflow: hidden; background: url('/home-hero-bg.svg') center / cover no-repeat; }
+.hero-hero { min-height: min(720px, calc(100vh - 74px)); display: flex; align-items: center; padding: 42px 0 52px; }
+.hero-image { min-height: 520px; padding: 30px 48px; }
+.hero-image::before { display: none; }
+.hero-image::after { display: none; }
+.hero-image #box { position: relative; z-index: 1; max-width: 465px; border-radius: 0; filter: drop-shadow(0 24px 20px rgba(82, 39, 11, .22)); }
+.hero-text { position: relative; padding: 20px 12px 20px 34px; }
+.hero-kicker { display: inline-flex; align-items: center; gap: 8px; padding: 8px 13px; margin-bottom: 16px; border: 1px solid rgba(116, 57, 19, .24); border-radius: 999px; color: #713312; background: rgba(255, 249, 232, .65); font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.hero-kicker::before { content: '✦'; color: #b55b16; }
+.hero-text h1 { font-size: clamp(3.2rem, 5vw, 5.15rem); line-height: .86; letter-spacing: -.055em; margin: 0 0 14px; }
+.hero-title { max-width: 650px; margin: 0 0 17px; color: #012323; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(2rem, 3.1vw, 3rem); font-weight: 700; line-height: 1.16; }
+.hero-copy { max-width: 575px; margin: 0; color: #5d260d; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(1rem, 1.35vw, 1.18rem); font-weight: 600; line-height: 1.7; }
+.hero-highlights { gap: 10px; margin-top: 25px; }
+.hero-highlight { display: flex; align-items: center; gap: 9px; min-height: 57px; padding: 12px 15px; background: rgba(255, 253, 247, .83); border: 1px solid rgba(141, 78, 29, .14); border-radius: 14px; color: #6f310f; font-size: .93rem; font-weight: 700; box-shadow: 0 9px 22px rgba(102, 44, 8, .07); }
+.hero-highlight::before { content: '✓'; display: grid; place-items: center; flex: 0 0 20px; width: 20px; height: 20px; border-radius: 50%; background: #6f310f; color: #ffe8ae; font-size: .75rem; }
+.hero-callout { z-index: 2; display: flex; align-items: center; justify-content: flex-start; gap: 8px; width: 172px; min-height: 48px; height: auto; box-sizing: border-box; padding: 10px 12px; border: 1px solid rgba(116, 57, 19, .14); border-radius: 8px; background: rgba(255, 255, 255, .96); color: #4a2d13; font-size: .74rem; font-weight: 600; line-height: 1.35; text-align: left; box-shadow: 0 8px 20px rgba(67, 35, 9, .09); animation: none; }
+.hero-callout::before { content: '✓'; display: grid; place-items: center; flex: 0 0 18px; width: 18px; height: 18px; border-radius: 50%; background: #f4ead8; color: #74421f; font-size: .68rem; font-weight: 700; }
+.hero-callout.tip-top { top: 12%; left: 1%; }
+.hero-callout.tip-center { top: 12%; right: 1%; }
+.hero-callout.tip-bottom { bottom: 8%; left: 50%; transform: translateX(-50%); }
+@media (max-width: 992px) { .hero-hero { min-height: auto; } .hero-image { min-height: auto; padding: 24px 36px; } .hero-callout { display: none; } .hero-text { padding: 16px 12px 28px; text-align: center; } .hero-title, .hero-copy { margin-inline: auto; } .hero-kicker { margin-top: 4px; } }
+@media (max-width: 768px) { .hero-hero { padding: 20px 0 28px; } .hero-text h1 { font-size: 3.6rem; } .hero-image { margin-bottom: 0; padding: 8px 30px; } .hero-image #box { max-width: 330px; } }
+/*#fluid{
+    background-image: url("icon2-removebg-preview.png");
+}*/
+    </style>
+</head>
+<body>
+
+    <%- include('header/navbar') %>
+
+    <!-- Hero Section -->
+    <div class="container-fluid mt-0"id="fluid">
+        <div class="container pb-5 hero-hero">
+            <div class="row align-items-center">
+                
+                <div class="col-lg-6 hero-image">
+                    <img src="/newicon.png" id="box" class="img-fluid" alt="Sprinkle Spoon homemade pickles">
+                    <div class="hero-callout tip-top">No preservatives or artificial colours</div>
+                    <div class="hero-callout tip-center">Sun-dried for richer flavour</div>
+                    <div class="hero-callout tip-bottom">Traditional family recipes</div>
+                </div>
+                <div class="col-lg-6 d-flex flex-column justify-content-center hero-text">
+                    <span class="hero-kicker">Made in small batches</span>
+                    <h1 class="text-start fst-italic gradient-one" style="font-family:fantasy;">Welcome</h1>
+                    <h2 class="hero-title">Homemade Indian Pickles, Just for You</h2>
+                    <p class="hero-copy">Shop authentic homemade pickles made with fresh ingredients, traditional family recipes, and small-batch care—delivered straight from our kitchen to your table.</p>
+                    <div class="hero-highlights">
+                        <div class="hero-highlight">Small-batch homemade achar</div>
+                        <div class="hero-highlight">Authentic Indian spice mix</div>
+                        <div class="hero-highlight">Fresh, natural ingredients</div>
+                        <div class="hero-highlight">Fast delivery across India</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <div id="section">
+        <%- include('pcart', { product: prod }) %>
+    </div>
+
+    <%- include('story') %>
+
+    <%- include('chooseus') %>
+
+    <%- include('review') %>
+    
+    <%- include('footer/footer') %>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

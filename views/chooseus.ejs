@@ -1,0 +1,121 @@
+<style>
+.gradient {
+    background: linear-gradient(to right, rgb(247, 176, 44), rgb(236, 96, 96));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.gradient-two {
+    background: linear-gradient(to right, rgb(227, 148, 1), rgb(245, 72, 72));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.mini-card {
+    transition: all 0.3s ease;
+    width:18rem;
+    height:250px;
+    background: rgba(249, 244, 244, 0.1);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 30px;
+}
+
+.mini-card:hover {
+    background-color: rgba(255, 249, 249, 0.2);
+    transform: translateY(-10px);
+}
+
+.care-icon {
+    width: 78px;
+    height: 64px;
+    margin: 8px auto 0;
+    overflow: hidden;
+    position: relative;
+}
+
+.care-icon img {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 124px;
+    max-width: none;
+    transform: translateX(-50%);
+}
+
+.row > .col-lg-3:nth-child(4) .mini-card > span { display: none; }
+</style>
+
+<div class="container-fluid py-5" style="background-color:#5c3317;">
+    <div class="container">
+        
+        <!-- HEADING -->
+        <div class="row text-center mb-4">
+            <div class="col-12">
+                <p class="gradient fw-bold mb-2"
+                   style="font-family:Verdana;">
+                   WHY CHOOSE US
+                </p>
+
+                <h1 class="fw-bold text-light display-5" style="font-family:'Times New Roman'">
+                    The Sprinkle Spoon 
+                    <span class="gradient fst-italic">Difference</span>
+                </h1>
+            </div>
+        </div>
+
+        <!-- CARDS ROW -->
+        <div class="row text-center">
+
+            <div class="col-lg-3 col-md-6">
+                <div class="mini-card">
+            <span style="font-size:50px;">🌿</span>
+  <div class="card-content">
+    <h3 style="color:rgb(238, 149, 15);font-family:Arial, Helvetica, sans-serif;">All-Natural</h3>
+    <p class="text-light mx-3" style="font-family:Arial, Helvetica, sans-serif;">Only fresh vegetables, cold-pressed oils, and hand-ground spices. Never any artificial colours or flavours.</p>
+  </div>
+</div>
+
+            </div>
+
+            <!-- CARD 2 -->
+            <div class="col-lg-3 col-md-6">
+                <div class="mini-card">
+            <span style="font-size:50px;">👐</span>
+  <div class="card-content">
+    <h3 style="color:rgb(238, 149, 15);font-family:Arial, Helvetica, sans-serif;">Handmade Daily</h3>
+    <p class="text-light mx-3" style="font-family:Arial, Helvetica, sans-serif;">Every batch is prepared by hand, small-batch, just like your grandmother used to make.</p>
+  </div>
+</div>
+
+            </div>
+
+            <!-- CARD 3 -->
+            <div class="col-lg-3 col-md-6">
+                <div class="mini-card">
+  <span style="font-size:50px;">🚚</span>
+  <div class="card-content">
+    <h3 style="color:rgb(238, 149, 15);font-family:Arial, Helvetica, sans-serif;">Pan-India Delivery</h3>
+    <p class="text-light mx-3" style="font-family:Arial, Helvetica, sans-serif;">Every batch is prepared by hand, small-batch, just like your grandmother used to make.</p>
+  </div>
+</div>
+
+            </div>
+
+            <!-- CARD 4 -->
+            <div class="col-lg-3 col-md-6">
+                <div class="mini-card">
+  
+  <span style="font-size:50px;">♻️</span>
+  <div class="care-icon">
+    <img src="/icon1-removebg-preview.png" alt="Woman holding a jar of homemade pickles">
+  </div>
+  <div class="card-content">
+    <h3 style="color:rgb(238, 149, 15);font-family:Arial, Helvetica, sans-serif;">Made With Care</h3>
+    <p class="text-light mx-3" style="font-family:Arial, Helvetica, sans-serif;">Tradition of making pickle with love and care.</p>
+  </div>
+</div>
+            </div>
+
+        </div>
+
+    </div>
+</div>

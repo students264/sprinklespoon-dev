@@ -1,0 +1,115 @@
+<% const cartTotal = typeof count === 'number' ? count : 0; %>
+<style>
+  .cart-icon {
+    display: inline-grid;
+    place-items: center;
+    position: relative;
+    width: 48px;
+    height: 48px;
+    border: 2px solid rgba(249, 189, 66, .75);
+    border-radius: 50%;
+    background: #fff8e8;
+    box-shadow: 0 6px 16px rgba(31, 12, 2, .22);
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+
+  .cart-icon:hover {
+    transform: translateY(-2px) rotate(-3deg);
+    box-shadow: 0 9px 20px rgba(31, 12, 2, .3);
+  }
+
+  .cart-icon img {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+    mix-blend-mode: multiply;
+}
+
+.cart-count {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    display: grid;
+    place-items: center;
+    min-width: 21px;
+    height: 21px;
+    padding: 2px 5px;
+    border: 2px solid #5c3317;
+    border-radius: 50%;
+    background: #e86d28;
+    color: white;
+    font-size: 11px;
+    font-weight: 800;
+    text-align: center;
+}
+
+  @media (max-width: 991.98px) {
+    .mobile-cart.cart-icon { width: 44px; height: 44px; }
+    .mobile-cart.cart-icon img { width: 29px; height: 29px; }
+  }
+</style>
+<nav class="navbar navbar-expand-lg pe-4 pb-1" style="background-color:#5c3317;position:sticky;top:0;z-index:1030;">
+  <div class="container">
+
+    <!-- Logo -->
+    <a class="navbar-brand d-flex align-items-center gap-1" href="/">
+      <img src="/icon1-removebg-preview.png"
+           class="img-fluid"
+           style="height:60px; width:90px;" alt="Sprinkle Spoon">
+      <div>
+        <span class="text-warning fw-semibold">Sprinkle Spoon</span>
+        <p class="text-light fw-semibold m-0" style="font-size:12px;">PRESERVING TRADITION , NOT CHEMICALS.</p>
+      </div>
+    </a>
+
+    <!-- Toggler (IMPORTANT) -->
+    <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Navbar content -->
+    <div class="collapse navbar-collapse" id="navbarNav">
+      
+      <!-- Right side items -->
+      <ul class="navbar-nav ms-auto align-items-center">
+
+        <li class="nav-item d-none d-lg-block">
+          <form class="d-flex align-items-center">
+            <input type="search" 
+                   class="form-control me-2" 
+                   placeholder="Search..." 
+                   style="width:250px;border-radius:20px;">
+
+            <button type="submit" class="btn p-0 border-0 bg-transparent">
+              <img src="https://static.vecteezy.com/system/resources/thumbnails/014/441/308/small/magnifying-glass-icon-3d-design-for-application-and-website-presentation-png.png" 
+                   height="40" width="40"
+                   >
+            </button>
+          </form>
+        </li>
+        <!-- Profile Icon (Desktop) -->
+        <li class="nav-item ms-4 d-none d-lg-block">
+         <a class="cart-icon" href="/product/cart">
+    <img src="https://png.pngtree.com/png-clipart/20190614/original/pngtree-vector-shopping-bag-icon-png-image_3792385.jpg" alt="Shopping cart" width="40">
+
+    <span class="cart-count" style = "<%= cartTotal == 0 ? 'display:none' : '' %>">
+    <%= cartTotal %>
+</span>
+  </a>
+        </li>
+      <li class="nav-item ms-3 d-none d-lg-block"><a class="text-light text-decoration-none" href="/my-orders">My orders</a></li>
+        <!-- Mobile Icons -->
+        <li class="nav-item d-flex d-lg-none justify-content-end">
+          <a class="mobile-cart cart-icon" href="/product/cart" aria-label="View cart">
+            <img src="https://png.pngtree.com/png-clipart/20190614/original/pngtree-vector-shopping-bag-icon-png-image_3792385.jpg" alt="Shopping cart">
+            <span class="cart-count" style="<%= cartTotal == 0 ? 'display:none' : '' %>"><%= cartTotal %></span>
+          </a>
+        </li>
+        <li class="nav-item d-lg-none text-end mt-2"><a class="text-light text-decoration-none" href="/my-orders">My orders</a></li>
+
+      </ul>
+    </div>
+
+  </div>
+</nav>

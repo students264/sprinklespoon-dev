@@ -1,0 +1,82 @@
+<div class="container-fluid p-4 reviews-section">
+    <style>
+        .reviews-section{background-color:rgb(252, 239, 241);} 
+        .reviews-heading{margin-bottom:12px;}
+        .reviews-heading p{letter-spacing:0.6px}
+        .reviews-row{display:flex; flex-wrap:nowrap; overflow-x:auto; gap:24px; justify-content:center; padding-bottom:8px;}
+        .review-column{flex:0 0 32%; max-width:32%; min-width:280px;}
+        .review-card{
+            background:#fff;
+            border-radius:24px;
+            padding:28px 20px;
+            box-shadow: 0 12px 30px rgba(92,51,23,0.06);
+            transition: transform .24s ease, box-shadow .24s ease;
+            min-height:260px;
+            display:flex;
+            flex-direction:column;
+            justify-content:space-between;
+        }
+        .review-card:hover{transform:translateY(-8px);box-shadow:0 20px 40px rgba(92,51,23,0.12)}
+        .review-stars{color:rgb(238,149,15);font-family:Arial, Helvetica, sans-serif;margin-bottom:8px}
+        .review-text{color:#391f0c;font-family:Arial, Helvetica, sans-serif;line-height:1.6;margin-bottom:14px}
+        .review-author{color:#361e0d;font-family:Arial, Helvetica, sans-serif;font-weight:600}
+        .review-location{font-size:14px;color:#7b6b6b}
+        @media (max-width:991.98px){ .reviews-row{gap:18px;} .review-card{min-height:220px;padding:20px} }
+    </style>
+    <div class="container">
+        <div class="row text-center mb-4">
+            <div class="col-12">
+                <p class="gradient fw-bold mb-2 fs-5"
+                   style="font-family:Verdana;">
+                   Customer Love
+                </p>
+                <span>
+    <h1 class="fw-bold d-inline" style="color:#361e0d;font-family:'Times New Roman';">
+        What Our
+    </h1>
+    <h1 class="gradient fst-italic d-inline fw-bold">
+        Customers Say
+    </h1>
+</span>
+            </div>
+        </div>
+            <div class="row text-center reviews-row">
+                <div class="col-lg-4 col-md-6 d-flex review-column mb-3">
+                    <div class="review-card w-100">
+                        <div>
+                            <div class="review-stars">★★★★★</div>
+                            <p class="review-text">Good quality mango pickle which is very much tasty, good packaging and lower cost than other online shop. Absolutely authentic taste — I order every month now!</p>
+                        </div>
+                        <div>
+                            <div class="review-author">Kumarjit Das</div>
+                            <div class="review-location">Kolkata</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 d-flex review-column mb-3">
+                    <div class="review-card w-100">
+                        <div>
+                            <div class="review-stars">★★★★★</div>
+                            <p class="review-text">The lemon pickle tastes just like homemade. The flavour is fresh, balanced, and the jar arrived safely packed.</p>
+                        </div>
+                        <div>
+                            <div class="review-author">Ananya Sharma</div>
+                            <div class="review-location">Bengaluru</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6 d-flex review-column mb-3">
+                    <div class="review-card w-100">
+                        <div>
+                            <div class="review-stars">★★★★★</div>
+                            <p class="review-text">Amazing authentic taste and excellent quality. Our family enjoyed it with every meal, and we will definitely order again.</p>
+                        </div>
+                        <div>
+                            <div class="review-author">Rohit Mehta</div>
+                            <div class="review-location">Mumbai</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>

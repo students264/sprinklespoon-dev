@@ -1,0 +1,78 @@
+/* Shared responsive rules for every Sprinkle Spoon page. */
+html { overflow-x: hidden; }
+*, *::before, *::after { box-sizing: border-box; }
+img { max-width: 100%; height: auto; }
+
+.navbar { padding-inline: 1rem !important; }
+.navbar-brand { min-width: 0; }
+.navbar-brand img { width: 72px !important; height: 50px !important; object-fit: contain; }
+.navbar-brand p { line-height: 1.2; }
+.navbar-toggler { border: 0; padding: .45rem .6rem; }
+.navbar-collapse { padding-block: .75rem; }
+.navbar .nav-item form { width: 100%; }
+.mobile-cart { position: relative; display: inline-flex; align-items: center; }
+.mobile-cart img { width: 34px; height: 34px; border-radius: 50%; }
+
+.card { max-width: 100%; }
+.mini-card { margin-inline: auto; }
+
+@media (max-width: 991.98px) {
+  .navbar { padding-inline: .5rem !important; }
+  .navbar-brand { gap: .25rem !important; }
+  .navbar-brand span { font-size: 1rem; }
+  .navbar-brand p { max-width: 190px; font-size: 10px !important; white-space: normal; }
+  .navbar-collapse .navbar-nav { align-items: flex-start !important; gap: .75rem; }
+  .navbar-collapse .nav-item { width: 100%; }
+  .navbar-collapse .form-control { width: 100% !important; }
+
+  #box, #box2 { width: min(82vw, 360px) !important; height: auto !important; }
+  #fluid .col-lg-6:first-child { margin-top: 2rem !important; text-align: center; }
+  #fluid .col-lg-6:first-child p { font-size: 1.1rem !important; text-align: center; }
+  #fluid h1.gradient-one { font-size: clamp(4rem, 18vw, 7rem) !important; }
+
+  .product-heading { font-size: clamp(2.25rem, 10vw, 4rem) !important; }
+  .card { width: 100% !important; }
+  .card-img-top { height: auto !important; aspect-ratio: 1 / 1; object-fit: contain; }
+  .button-78 { max-width: 100%; }
+
+  #icon { padding-block: 2.5rem !important; }
+  #icon .col-lg-5 { text-align: center; }
+  #icon .content-box p { font-size: 1.05rem !important; }
+
+  .mini-card { width: 100% !important; max-width: 22rem; height: auto !important; min-height: 220px; padding: 1.5rem .5rem; margin-bottom: 1rem; }
+
+  footer { padding: 2.5rem 1.25rem !important; }
+  footer .row { gap: 1.5rem !important; }
+}
+
+@media (max-width: 575.98px) {
+  body { min-width: 320px; }
+  .navbar-brand img { width: 56px !important; height: 42px !important; }
+  .navbar-brand span { font-size: .9rem; }
+  .navbar-brand p { max-width: 155px; font-size: 8px !important; }
+  .cart-count { top: -6px; right: -7px; min-width: 17px; padding: 2px 5px; font-size: 10px; }
+
+  #fluid .container { padding-inline: 1rem; }
+  #fluid .col-lg-6:first-child { margin-top: 1.25rem !important; }
+  #fluid .col-lg-6:first-child p { font-size: 1rem !important; }
+  #fluid h1.gradient-one { margin-top: .5rem; }
+
+  .container-fluid.mt-5 { margin-top: 0 !important; padding: 2.5rem 1rem !important; }
+  .product-heading { display: block; line-height: 1.1; }
+  .button-78 { width: 100% !important; min-height: 46px; padding: .8rem 1rem !important; }
+
+  .cart-item .row { text-align: center; }
+  .cart-item .product-image { max-height: 200px; object-fit: contain; margin-bottom: 1rem; }
+  .cart-item .quantity-control { display: flex; align-items: center; justify-content: center; gap: .5rem; margin-top: .75rem; }
+  .cart-item .remove-control { text-align: center !important; margin-top: 1rem; }
+  .cart-total { margin-left: 0 !important; text-align: center !important; font-size: 1.5rem !important; }
+  .modal-dialog { margin: .75rem; }
+  .modal-body .card { margin-left: 0 !important; padding: 1.25rem !important; }
+
+  .form-page { padding: 1rem !important; }
+  .form-page .container { padding-inline: 0; }
+  .form-page .card { padding: 1.25rem !important; border-radius: 1.5rem !important; }
+  .form-page h1[style*="font-size:40px"] { font-size: 2rem !important; }
+  .otp-container { gap: 6px !important; }
+  .otp-container input { width: 36px !important; height: 46px !important; }
+}

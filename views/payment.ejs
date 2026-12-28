@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | Sprinkle Spoon</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background: #f8f2ec; color: #3d2114; }
+        .checkout { max-width: 900px; margin: 40px auto; }
+        .panel { background: #fffaf5; border: 1px solid #eadccd; border-radius: 18px; box-shadow: 0 12px 30px rgba(70, 33, 10, .1); }
+        .brand { color: #e86d28; font-family: Georgia, serif; font-style: italic; }
+        .item { border-bottom: 1px solid #eadccd; padding: 14px 0; }
+        .total { color: #5c3317; font-size: 1.35rem; font-weight: 800; }
+        .pay-button { background: #5c3317; border: 0; border-radius: 12px; color: white; font-weight: 700; padding: 14px 24px; width: 100%; }
+        .pay-button:hover { background: #3d2114; }
+    </style>
+</head>
+<body>
+    <main class="checkout px-3">
+        <h1 class="brand text-center mb-4">Sprinkle Spoon Checkout</h1>
+        <% if (errors && errors.length) { %>
+            <div class="alert alert-danger"><%= errors[0].msg %></div>
+        <% } %>
+        <div class="row g-4">
+            <section class="col-lg-7">
+                <div class="panel p-4 mb-4">
+                    <h2 class="h5 mb-3">Delivery details</h2>
+                    <p class="mb-1"><strong><%= customer.username %></strong></p>
+                    <p class="mb-1"><%= customer.email %></p>
+                    <p class="mb-1"><%= customer.Address %>, <%= customer.location %></p>
+                    <p class="mb-0"><%= customer.state.join(', ') %> - PIN <%= customer.PIN %></p>
+                </div>
+                <div class="panel p-4">
+                    <h2 class="h5 mb-3">Products</h2>
+                    <% items.forEach(item => { %>
+                        <div class="item d-flex justify-content-between gap-3">
+                            <div><strong><%= item.text %></strong><br><small><%= item.weight %> x <%= item.quantity %></small></div>
+                            <span>&#8377;<%= Number(item.price).toFixed(2) %></span>
+                        </div>
+                    <% }) %>
+                </div>
+            </section>
+            <aside class="col-lg-5">
+                <div class="panel p-4">
+                    <h2 class="h5 mb-4">Payment summary</h2>
+                    <div class="d-flex justify-content-between mb-2"><span>Subtotal</span><span>&#8377;<%= subtotal.toFixed(2) %></span></div>
+                    <div class="d-flex justify-content-between mb-3"><span>GST (5%)</span><span>&#8377;<%= gst.toFixed(2) %></span></div>
+                    <hr>
+                    <div class="d-flex justify-content-between total mb-4"><span>Total</span><span>&#8377;<%= total.toFixed(2) %></span></div>
+                    <button id="payButton" class="pay-button" type="button">Pay &#8377;<%= total.toFixed(2) %></button>
+                    <p id="paymentMessage" class="small text-danger mt-3 mb-0" role="alert"></p>
+                </div>
+            </aside>
+        </div>
+    </main>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script>
+        const payButton = document.getElementById('payButton');
+        const paymentMessage = document.getElementById('paymentMessage');
+        payButton.addEventListener('click', async () => {
+            payButton.disabled = true;
+            paymentMessage.textContent = '';
+            try {
+                const orderResponse = await fetch('/payment/create-order', { method: 'POST', headers: { 'Content-Type': 'application/json' } });
+                const order = await orderResponse.json();
+                if (!orderResponse.ok) throw new Error(order.error || 'Unable to start payment.');
+
+                const razorpay = new Razorpay({
+                    key: '<%= razorpayKeyId %>',
+                    amount: order.amount,
+                    currency: order.currency,
+                    name: 'Sprinkle Spoon',
+                    description: 'Order payment',
+                    order_id: order.orderId,
+                    prefill: { name: '<%= customer.username %>', email: '<%= customer.email %>' },
+                    theme: { color: '#5c3317' },
+                    handler: async (payment) => {
+                        const response = await fetch('/payment/verify', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payment)
+                        });
+                        const result = await response.json();
+                        if (!response.ok || !result.success) throw new Error(result.error || 'Payment verification failed.');
+                        window.location.href = '/my-orders';
+                    }
+                });
+                razorpay.on('payment.failed', response => {
+                    paymentMessage.textContent = response.error.description || 'Payment failed.';
+                    payButton.disabled = false;
+                });
+                razorpay.open();
+                payButton.disabled = false;
+            } catch (error) {
+                paymentMessage.textContent = error.message;
+                payButton.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>
