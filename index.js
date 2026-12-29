@@ -5,6 +5,7 @@ const bcrypt = require('bcrypt')
 const Razorpay = require('razorpay')
 const { body, validationResult } = require('express-validator');
 const app = express();
+app.set('trust proxy', 1);
 const cookieparser = require('cookie-parser')
 const session = require('express-session')
 const cron = require('node-cron')
