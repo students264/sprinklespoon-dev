@@ -1046,6 +1046,44 @@
   filter:none!important;
 }
 
+/* Safari responsive sizing for the admin sign-in screen. */
+.auth-screen{
+  min-height:100vh!important;
+  min-height:100svh!important;
+  display:grid!important;
+  place-items:center!important;
+  padding:clamp(16px,4vw,48px)!important;
+}
+.auth-card{
+  box-sizing:border-box!important;
+  width: min(940px, 100%)!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:calc(100vh - 32px)!important;
+  grid-template-columns:minmax(0, 1.08fr) minmax(0, .92fr)!important;
+}
+.auth-brand,
+.auth-form{min-width:0!important}
+.auth-form{width:100%!important;max-width:none!important}
+.auth-form input{box-sizing:border-box!important;max-width:100%!important}
+
+@media(max-width:800px){
+  .auth-screen{padding:18px!important}
+  .auth-card{
+    width:min(520px, 100%)!important;
+    max-height:none!important;
+    min-height:min(590px, calc(100vh - 36px))!important;
+    grid-template-columns:minmax(0, 1fr)!important;
+  }
+  .auth-brand{display:none!important}
+  .auth-form{min-height:0!important;padding:34px 28px!important}
+}
+@media(max-width:480px){
+  .auth-screen{padding:12px!important}
+  .auth-card{width:100%!important;min-height:calc(100vh - 24px)!important}
+  .auth-form{padding:28px 22px!important}
+}
+
 /* Keep the complete sign-in page white. */
 html,
 body,
