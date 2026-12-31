@@ -1111,3 +1111,198 @@ body,
   background:none!important;
   background-image:none!important;
 }
+
+@media(min-width:801px){
+  .safari-browser .auth-screen{
+    min-height:100vh!important;
+    min-height:100svh!important;
+    overflow:auto!important;
+    padding:24px!important;
+  }
+  .safari-browser .auth-card{
+    display:grid!important;
+    grid-template-columns:minmax(0, 1.15fr) minmax(0, .85fr)!important;
+    column-gap:clamp(36px, 6vw, 80px)!important;
+    align-items:center!important;
+    width:min(1080px,100%)!important;
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+    aspect-ratio:auto!important;
+    margin:0!important;
+    padding:0!important;
+    border:0!important;
+    border-radius:0!important;
+    background:transparent!important;
+    box-shadow:none!important;
+    overflow:visible!important;
+  }
+  .safari-browser .auth-brand{
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:center!important;
+    justify-content:center!important;
+    min-width:0!important;
+    padding:0!important;
+    background:#fff!important;
+  }
+  .safari-browser .auth-brand-logo{
+    width:min(360px,100%)!important;
+    height:270px!important;
+    background:transparent!important;
+  }
+  .safari-browser .auth-brand-logo img{
+    background:transparent!important;
+    border-radius:0!important;
+    filter:none!important;
+  }
+  .safari-browser .auth-brand-copy{
+    width:100%!important;
+    margin:8px 0 0!important;
+    text-align:center!important;
+  }
+  .safari-browser .auth-brand-copy h2{
+    white-space:nowrap!important;
+    font-size:clamp(27px, 2.4vw, 34px)!important;
+    line-height:1.15!important;
+  }
+  .safari-browser .auth-brand-copy p{
+    margin:16px 0 0!important;
+    white-space:nowrap!important;
+    font-size:15px!important;
+  }
+  .safari-browser .auth-form{
+    position:relative!important;
+    inset:auto!important;
+    align-self:center!important;
+    justify-self:center!important;
+    width:100%!important;
+    max-width:430px!important;
+    height:auto!important;
+    margin:0!important;
+    padding:0!important;
+    border:0!important;
+    border-radius:0!important;
+    background:transparent!important;
+    box-shadow:none!important;
+  }
+  .safari-browser .auth-header,
+  .safari-browser .auth-form h1,
+  .safari-browser .auth-form .auth-copy{
+    display:block!important;
+  }
+  .safari-browser .auth-form h1,
+  .safari-browser .auth-form .auth-copy{
+    text-align:center!important;
+  }
+  .safari-browser .auth-form label{
+    position:relative!important;
+    inset:auto!important;
+    display:block!important;
+    width:100%!important;
+    height:auto!important;
+    margin:14px 0!important;
+    color:#435148!important;
+    font-size:11px!important;
+  }
+  .safari-browser .auth-form label:nth-of-type(1),
+  .safari-browser .auth-form label:nth-of-type(2){
+    top:auto!important;
+  }
+  .safari-browser .auth-form .field-label{
+    display:flex!important;
+    visibility:visible!important;
+  }
+  .safari-browser .auth-form input{
+    display:block!important;
+    width:100%!important;
+    height:48px!important;
+    margin-top:8px!important;
+    border:1px solid #dce3dd!important;
+    background:#fff!important;
+    color:#26382f!important;
+    font-size:14px!important;
+  }
+  .safari-browser .auth-form input::placeholder{
+    color:#a3aba6!important;
+  }
+  .safari-browser .password-field button{
+    color:#627069!important;
+    overflow:visible!important;
+  }
+  .safari-browser .auth-submit,
+  .safari-browser .auth-toggle{
+    position:relative!important;
+    inset:auto!important;
+    width:100%!important;
+    height:auto!important;
+    color:inherit!important;
+    font-size:12px!important;
+    overflow:visible!important;
+  }
+  .safari-browser .auth-submit{
+    height:48px!important;
+    margin:12px 0 0!important;
+    color:#fff!important;
+  }
+  .safari-browser .auth-toggle{
+    margin:8px 0 0!important;
+    padding:8px 0 0!important;
+    color:#1e7a49!important;
+  }
+  .safari-browser .auth-form .auth-error{
+    position:relative!important;
+    inset:auto!important;
+    margin:8px 0 0!important;
+  }
+  .safari-browser body,
+  .safari-browser #root,
+  .safari-browser .auth-screen{
+    background:#0b0f0c!important;
+  }
+  .safari-browser .auth-brand{
+    background:transparent!important;
+  }
+  .safari-browser .auth-brand-copy h2{
+    color:#f1f3ef!important;
+  }
+  .safari-browser .auth-brand-copy h2 span{
+    color:#e7bf73!important;
+  }
+  .safari-browser .auth-brand-copy p{
+    color:#d5c7a8!important;
+  }
+  .safari-browser .auth-form h1{
+    color:#f1f3ef!important;
+  }
+  .safari-browser .auth-form .auth-copy{
+    color:#aab7ae!important;
+  }
+  .safari-browser .auth-form label,
+  .safari-browser .auth-form .field-label{
+    color:#d7dfd9!important;
+  }
+  .safari-browser .field-label svg{
+    color:#80c99b!important;
+  }
+  .safari-browser .auth-form input{
+    border-color:#35443a!important;
+    background:#151c17!important;
+    color:#f1f3ef!important;
+  }
+  .safari-browser .auth-form input::placeholder{
+    color:#8d9a91!important;
+  }
+  .safari-browser .password-field button{
+    background:#26332a!important;
+    color:#d7dfd9!important;
+  }
+  .safari-browser .auth-toggle{
+    color:#80c99b!important;
+  }
+  .safari-browser .auth-form .auth-error{
+    border-color:#70453c!important;
+    background:#2a1917!important;
+    color:#f0b5a8!important;
+  }
+}

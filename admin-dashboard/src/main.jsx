@@ -2,6 +2,15 @@ import { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import './styles.css'
 
+const userAgent = navigator.userAgent
+if (
+  /AppleWebKit/i.test(userAgent) &&
+  /Safari/i.test(userAgent) &&
+  !/(Chrome|Chromium|CriOS|Edg|OPR|Android)/i.test(userAgent)
+) {
+  document.documentElement.classList.add('safari-browser')
+}
+
 const Icon = ({ name, size = 19 }) => {
   const paths = {
     grid: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z', users: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm13 10v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75', wallet: 'M20 7V6a2 2 0 0 0-2-2H5a3 3 0 0 0 0 6h15v8a2 2 0 0 1-2 2H5a3 3 0 0 1-3-3V7m17 5h2v4h-2a2 2 0 0 1 0-4z', settings: 'M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zm0-13v2m0 15v2m9.5-9.5h-2m-15 0h-2m16.2-6.7-1.4 1.4M6.7 17.3l-1.4 1.4m0-13.4 1.4 1.4m12 10.6 1.4 1.4', bag: 'M6 8h12l1 13H5L6 8zm3 0V5a3 3 0 0 1 6 0v3', box: 'm21 8-9 5-9-5 9-5 9 5zm-18 0v9l9 5 9-5V8M12 13v9', search: 'm21 21-4.35-4.35m2.35-5.15a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0z', bell: 'M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 13h4', moon: 'M21 12.8A8.5 8.5 0 0 1 11.2 3 7.5 7.5 0 1 0 21 12.8z', menu: 'M4 6h16M4 12h16M4 18h16', dots: 'M5 12h.01M12 12h.01M19 12h.01', filter: 'M4 5h16M7 12h10m-7 7h4', trend: 'M3 17l6-6 4 4 7-8M15 7h5v5', logout: 'M10 17l5-5-5-5m5 5H3m12-8h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4', mail: 'M3 5h18v14H3zM3 6l9 7 9-7', lock: 'M6 10h12v10H6zm3 0V7a3 3 0 0 1 6 0v3'
